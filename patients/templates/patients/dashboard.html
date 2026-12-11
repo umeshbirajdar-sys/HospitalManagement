@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Patient Dashboard | MediCare{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            Welcome, {{ patient.user.username }}!
+        </h2>
+        <p class="text-muted">
+            Your MediCare patient dashboard.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Patient Profile -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <i class="fas fa-user-circle fa-2x text-primary"></i>
+
+                    <h5 class="fw-bold mt-3">Patient Profile</h5>
+
+                    <p><strong>Username:</strong> {{ patient.user.username }}</p>
+                    <p><strong>First Name:</strong> {{ patient.user.first_name }}</p>
+                    <p><strong>Last Name:</strong> {{ patient.user.last_name }}</p>
+                    <p><strong>Email:</strong> {{ patient.user.email }}</p>
+                    <p><strong>Phone:</strong> {{ patient.phone }}</p>
+                    <p><strong>Date of Birth:</strong> {{ patient.date_of_birth }}</p>
+                    <p><strong>Address:</strong> {{ patient.address }}</p>
+
+                    <a href="{% url 'edit_patient_profile' %}"
+                       class="btn btn-outline-primary mt-2">
+                        <i class="fas fa-user-edit"></i>
+                        Edit Profile
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Appointment -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <i class="fas fa-calendar-plus fa-2x text-success"></i>
+
+                    <h5 class="fw-bold mt-3">Book Appointment</h5>
+
+                    <p class="text-muted">
+                        Schedule an appointment with our doctors.
+                    </p>
+
+                    <a href="{% url 'book_appointment' %}"
+                       class="btn btn-primary">
+                        Book Appointment
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointment History -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <i class="fas fa-history fa-2x text-info"></i>
+
+                    <h5 class="fw-bold mt-3">Appointment History</h5>
+
+                    <p class="text-muted">
+                        View your previous and upcoming appointments.
+                    </p>
+
+                    <a href="{% url 'patient_appointments' %}"
+                       class="btn btn-outline-primary">
+                        View My Appointments
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Logout -->
+    <div class="text-end mt-4">
+        <a href="{% url 'patient_logout' %}"
+           class="btn btn-outline-danger">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

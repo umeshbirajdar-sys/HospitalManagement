@@ -1,0 +1,122 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Admin Dashboard</h2>
+            <p class="text-muted">Hospital management overview</p>
+        </div>
+        <span class="badge bg-success p-2">Administrator</span>
+    </div>
+
+    <!-- Main Statistics -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Doctors</h6>
+                <h2 class="fw-bold text-primary">{{ total_doctors }}</h2>
+                <a href="{% url 'manage_doctors' %}" class="text-decoration-none">
+                    Manage Doctors →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Patients</h6>
+                <h2 class="fw-bold text-success">{{ total_patients }}</h2>
+                <a href="/admin/patients/patientprofile/"
+                   class="text-decoration-none">
+                    View Patients →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Appointments</h6>
+                <h2 class="fw-bold text-warning">{{ total_appointments }}</h2>
+                <a href="{% url 'appointment_list' %}"
+                   class="text-decoration-none">
+                    Manage Appointments →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Contact Messages</h6>
+                <h2 class="fw-bold text-danger">{{ total_messages }}</h2>
+                <a href="/admin/contact/contactmessage/"
+                   class="text-decoration-none">
+                    View Messages →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Appointment Status -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Appointment Status Overview</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row text-center g-3">
+
+                <div class="col-md-4">
+                    <div class="bg-warning-subtle rounded p-4">
+                        <h3 class="fw-bold">{{ pending_appointments }}</h3>
+                        <p class="mb-0">Pending</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bg-success-subtle rounded p-4">
+                        <h3 class="fw-bold">{{ confirmed_appointments }}</h3>
+                        <p class="mb-0">Confirmed</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="bg-primary-subtle rounded p-4">
+                        <h3 class="fw-bold">{{ completed_appointments }}</h3>
+                        <p class="mb-0">Completed</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">Quick Actions</h5>
+
+            <a href="{% url 'manage_doctors' %}"
+               class="btn btn-outline-primary me-2 mb-2">
+                Manage Doctors
+            </a>
+
+            <a href="{% url 'appointment_list' %}"
+               class="btn btn-outline-success me-2 mb-2">
+                Manage Appointments
+            </a>
+
+            <a href="/admin/"
+               class="btn btn-outline-dark mb-2">
+                Django Admin Panel
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

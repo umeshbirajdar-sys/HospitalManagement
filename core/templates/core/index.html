@@ -1,0 +1,309 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | MediCare Hospital{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 hero-content">
+
+                <span class="badge bg-light text-primary mb-3 p-2">
+                    Welcome To MediCare Hospital
+                </span>
+
+                <h1>
+                    Your Health Is Our
+                    <span>First Priority</span>
+                </h1>
+
+                <p>
+                    We provide quality healthcare services with
+                    experienced doctors, modern technology and
+                    compassionate patient care.
+                </p>
+
+                <a href="#" class="btn btn-primary btn-lg me-2">
+                    Book Appointment
+                </a>
+
+                <a href="{% url 'about' %}"
+                   class="btn btn-outline-primary btn-lg">
+                    Learn More
+                </a>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <img
+                src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=900"
+                class="img-fluid hero-image"
+                alt="Modern Hospital">
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- STATISTICS SECTION -->
+<section class="statistics-section py-5">
+
+    <div class="container">
+
+        <div class="row text-center">
+
+            <div class="col-md-3 col-6 mb-4">
+                <h2>50+</h2>
+                <p>Expert Doctors</p>
+            </div>
+
+            <div class="col-md-3 col-6 mb-4">
+                <h2>20+</h2>
+                <p>Departments</p>
+            </div>
+
+            <div class="col-md-3 col-6 mb-4">
+                <h2>10K+</h2>
+                <p>Happy Patients</p>
+            </div>
+
+            <div class="col-md-3 col-6 mb-4">
+                <h2>24/7</h2>
+                <p>Emergency Care</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">
+                WHAT WE PROVIDE
+            </span>
+
+            <h2 class="section-title">
+                Our Medical Services
+            </h2>
+
+            <p>
+                Professional healthcare services for your family.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <i class="fas fa-heartbeat"></i>
+
+                    <h4>Cardiology</h4>
+
+                    <p>
+                        Specialized care for heart health
+                        and cardiovascular conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <i class="fas fa-brain"></i>
+
+                    <h4>Neurology</h4>
+
+                    <p>
+                        Expert medical care for brain
+                        and nervous system conditions.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <i class="fas fa-bone"></i>
+
+                    <h4>Orthopedics</h4>
+
+                    <p>
+                        Treatment and care for bones,
+                        joints and muscles.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <i class="fas fa-baby"></i>
+
+                    <h4>Pediatrics</h4>
+
+                    <p>
+                        Dedicated healthcare services
+                        for infants and children.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <i class="fas fa-flask"></i>
+
+                    <h4>Laboratory</h4>
+
+                    <p>
+                        Diagnostic testing and
+                        laboratory services.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <i class="fas fa-ambulance"></i>
+
+                    <h4>Emergency Care</h4>
+
+                    <p>
+                        Emergency assessment and
+                        medical assistance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-section py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 mb-4">
+
+                <img
+                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+                class="img-fluid rounded-4"
+                alt="Healthcare professionals">
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="section-subtitle">
+                    WHY CHOOSE US
+                </span>
+
+                <h2 class="section-title">
+                    Providing The Best Healthcare Experience
+                </h2>
+
+                <p>
+                    Our mission is to make quality healthcare
+                    accessible through professional medical
+                    services and patient-focused care.
+                </p>
+
+                <ul class="why-list">
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Experienced Medical Professionals
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Modern Medical Facilities
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Patient-Focused Healthcare
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Emergency Support
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- APPOINTMENT CTA -->
+<section class="appointment-cta py-5">
+
+    <div class="container text-center">
+
+        <h2>Need Medical Assistance?</h2>
+
+        <p>
+            Take the first step towards better health.
+            Request an appointment with our medical team.
+        </p>
+
+        <a href="#" class="btn btn-light btn-lg">
+            Book Your Appointment
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

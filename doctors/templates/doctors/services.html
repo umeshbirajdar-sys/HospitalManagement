@@ -1,0 +1,82 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services | Hospital{% endblock %}
+
+{% block content %}
+
+<!-- Services Hero -->
+<section class="services-hero text-center">
+    <div class="container">
+        <h1>Our Medical Services</h1>
+        <p>Quality healthcare and compassionate treatment for everyone.</p>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Healthcare Services</h2>
+            <p class="text-muted">
+                Comprehensive medical care under one roof.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="service-card h-100">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Cardiology</h4>
+                    <p>Heart health consultations, diagnosis and treatment.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card h-100">
+                    <i class="fas fa-brain"></i>
+                    <h4>Neurology</h4>
+                    <p>Medical care for brain, nerve and neurological conditions.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card h-100">
+                    <i class="fas fa-baby"></i>
+                    <h4>Pediatrics</h4>
+                    <p>Healthcare services for infants, children and adolescents.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card h-100">
+                    <i class="fas fa-x-ray"></i>
+                    <h4>Radiology</h4>
+                    <p>Diagnostic imaging services to support medical assessment.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card h-100">
+                    <i class="fas fa-flask"></i>
+                    <h4>Laboratory</h4>
+                    <p>Laboratory testing and diagnostic support services.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card h-100">
+                    <i class="fas fa-ambulance"></i>
+                    <h4>Emergency Care</h4>
+                    <p>Emergency assessment and medical assistance.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

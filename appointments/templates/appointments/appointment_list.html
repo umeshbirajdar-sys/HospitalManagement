@@ -1,0 +1,232 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Appointment Management | MediCare{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Appointment Management</h2>
+        <p class="text-muted">Manage all patient appointment bookings.</p>
+    </div>
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">All Appointments</h5>
+
+            <!-- Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Search and Filter Form -->
+            <form method="GET" class="bg-light p-3 rounded-3 mb-4">
+
+                <div class="row g-3">
+
+                    <!-- Search Patient -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Search Patient
+                        </label>
+
+                        <input type="text"
+                               name="search"
+                               class="form-control"
+                               placeholder="Enter patient name"
+                               value="{{ search_query }}">
+                    </div>
+
+                    <!-- Doctor Filter -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Filter by Doctor
+                        </label>
+
+                        <select name="doctor" class="form-select">
+                            <option value="">All Doctors</option>
+
+                            {% for value, label in doctors %}
+                                <option value="{{ value }}"
+                                    {% if doctor_filter == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Filter by Status
+                        </label>
+
+                        <select name="status" class="form-select">
+
+                            <option value="">All Statuses</option>
+
+                            {% for value, label in statuses %}
+                                <option value="{{ value }}"
+                                    {% if status_filter == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Filter by Date
+                        </label>
+
+                        <input type="date"
+                               name="date"
+                               class="form-control"
+                               value="{{ date_filter }}">
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-12">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search / Filter
+                        </button>
+
+                        <a href="{% url 'appointment_list' %}"
+                           class="btn btn-secondary">
+                            <i class="fas fa-sync"></i> Reset
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <!-- Appointment Table -->
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>#</th>
+                            <th>Patient Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for appointment in appointments %}
+
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ appointment.name }}</td>
+                            <td>{{ appointment.email }}</td>
+                            <td>{{ appointment.phone }}</td>
+                            <td>{{ appointment.get_doctor_display }}</td>
+                            <td>{{ appointment.appointment_date }}</td>
+                            <td>{{ appointment.appointment_time }}</td>
+                            <td>{{ appointment.message|default:"-" }}</td>
+
+                            <!-- Current Status -->
+                            <td>
+                                {% if appointment.status == 'Pending' %}
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                {% elif appointment.status == 'Confirmed' %}
+                                    <span class="badge bg-success">
+                                        Confirmed
+                                    </span>
+                                {% elif appointment.status == 'Completed' %}
+                                    <span class="badge bg-primary">
+                                        Completed
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Update Status -->
+                            <td>
+                                <form method="POST"
+                                      action="{% url 'update_appointment_status' appointment.id %}">
+
+                                    {% csrf_token %}
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2">
+
+                                        <option value="Pending"
+                                            {% if appointment.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="Confirmed"
+                                            {% if appointment.status == 'Confirmed' %}selected{% endif %}>
+                                            Confirmed
+                                        </option>
+
+                                        <option value="Completed"
+                                            {% if appointment.status == 'Completed' %}selected{% endif %}>
+                                            Completed
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-primary w-100">
+                                        Update
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="10"
+                                class="text-center text-muted py-4">
+                                No appointments found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="text-muted mt-3 mb-0">
+                Total Appointments: {{ appointments|length }}
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

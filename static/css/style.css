@@ -1,0 +1,543 @@
+
+/* GENERAL SETTINGS */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+}
+
+/* NAVBAR */
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-weight: 500;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #0d6efd !important;
+}
+
+/* BUTTON */
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #084298;
+}
+
+/* FOOTER */
+
+footer {
+    line-height: 1.8;
+}
+
+
+/* =================================
+   HOME PAGE HERO SECTION
+================================= */
+
+.hero-section {
+    padding: 80px 0;
+    background: #eef7ff;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #17324d;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #0d6efd;
+    display: block;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #667085;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+
+/* =================================
+   STATISTICS
+================================= */
+
+.statistics-section {
+    background: #ffffff;
+}
+
+.statistics-section h2 {
+    color: #0d6efd;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.statistics-section p {
+    color: #667085;
+    font-weight: 600;
+}
+
+
+/* =================================
+   SERVICES
+================================= */
+
+.services-section {
+    background: #f7fbff;
+}
+
+.section-subtitle {
+    color: #0d6efd;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    color: #17324d;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 15px;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.service-card i {
+    font-size: 40px;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    color: #17324d;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #667085;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   WHY CHOOSE US
+================================= */
+
+.why-section {
+    background: #ffffff;
+}
+
+.why-list {
+    list-style: none;
+    padding: 0;
+}
+
+.why-list li {
+    margin: 18px 0;
+    font-weight: 600;
+    color: #344054;
+}
+
+.why-list i {
+    color: #0d6efd;
+    margin-right: 10px;
+}
+
+
+/* =================================
+   APPOINTMENT CTA
+================================= */
+
+.appointment-cta {
+    background: linear-gradient(120deg, #0755bd, #0d9bd7);
+    color: #ffffff;
+}
+
+.appointment-cta h2 {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.appointment-cta p {
+    margin: 20px 0;
+    font-size: 17px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 45px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .hero-image {
+        height: 280px;
+        margin-top: 35px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .appointment-cta h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* =================================
+   ABOUT HERO
+================================= */
+
+.about-hero {
+    background: linear-gradient(120deg, #0755bd, #0d9bd7);
+    padding: 75px 0;
+    color: white;
+}
+
+.about-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.about-hero p {
+    font-size: 18px;
+}
+
+.about-hero .breadcrumb {
+    margin-top: 20px;
+}
+
+.about-hero .breadcrumb-item,
+.about-hero .breadcrumb-item.active {
+    color: white;
+}
+
+.about-hero .breadcrumb-item a {
+    color: #e3f2fd;
+    text-decoration: none;
+}
+
+
+/* =================================
+   ABOUT INTRO
+================================= */
+
+.about-intro {
+    background: #ffffff;
+}
+
+.about-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+}
+
+.about-intro p {
+    color: #667085;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   MISSION AND VISION
+================================= */
+
+.mission-section {
+    background: #f4f9ff;
+}
+
+.mission-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.mission-card:hover {
+    transform: translateY(-7px);
+}
+
+.mission-icon {
+    width: 75px;
+    height: 75px;
+    background: #e8f2ff;
+    color: #0d6efd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+.mission-card h3 {
+    font-weight: 700;
+    color: #17324d;
+}
+
+.mission-card p {
+    color: #667085;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   FACILITIES
+================================= */
+
+.facilities-section {
+    background: white;
+}
+
+.facility-card {
+    padding: 35px 25px;
+    background: #f7fbff;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.facility-card:hover {
+    background: #eaf4ff;
+    transform: translateY(-7px);
+}
+
+.facility-card i {
+    font-size: 40px;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+.facility-card h4 {
+    font-weight: 700;
+    color: #17324d;
+}
+
+.facility-card p {
+    color: #667085;
+    margin-top: 12px;
+}
+
+
+/* =================================
+   ABOUT CTA
+================================= */
+
+.about-cta {
+    background: linear-gradient(120deg, #0755bd, #0d9bd7);
+    color: white;
+}
+
+.about-cta h2 {
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.about-cta p {
+    margin: 18px 0 25px;
+}
+
+
+/* =================================
+   RESPONSIVE ABOUT PAGE
+================================= */
+
+@media(max-width: 768px) {
+
+    .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+
+    .about-cta h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+
+/* =================================
+   DOCTORS PAGE HERO
+================================= */
+
+.doctors-hero {
+    background: linear-gradient(120deg, #0755bd, #0d9bd7);
+    color: white;
+    padding: 75px 20px;
+}
+
+.doctors-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.doctors-hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   DOCTOR CARDS
+================================= */
+
+.doctor-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+}
+
+.doctor-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.doctor-card h4 {
+    font-weight: 700;
+    color: #17324d;
+}
+
+.doctor-card p {
+    line-height: 1.7;
+}
+
+/* =================================
+   RESPONSIVE DOCTORS PAGE
+================================= */
+
+@media (max-width: 768px) {
+
+    .doctors-hero h1 {
+        font-size: 32px;
+    }
+
+    .doctor-image {
+        height: 240px;
+    }
+
+}
+
+
+/* SERVICES PAGE */
+
+.services-hero {
+    background: linear-gradient(rgba(0, 70, 120, 0.8), rgba(0, 70, 120, 0.8)),
+                url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 20px;
+    color: white;
+}
+
+.services-hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.services-hero p {
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.services-section {
+    background: #f8fbff;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.service-card i {
+    font-size: 42px;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+.service-card h4 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #666;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .services-hero h1 {
+        font-size: 30px;
+    }
+}
+
